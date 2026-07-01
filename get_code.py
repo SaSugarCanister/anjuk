@@ -129,7 +129,8 @@ if __name__ == '__main__':
     for po in [9111,9112,9113]:
         co = configure_browser(po)
         co_lst.append(co)
-    #创建进程池
+    #创建进程池  (进程：操作系统资源分配的基本单位，独立内存空间，就像一个工厂拥有其自己的设备、工人和地皮)
+               #(线程：cpu调度的基本单位，隶属于进程，共享内存空间，就像工厂里的一条流水线)
     with ProcessPoolExecutor(3) as p:
         page_num = 1
         result = Manager().list()
